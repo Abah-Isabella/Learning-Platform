@@ -1,0 +1,63 @@
+﻿@model LearningPlatform.Models.QuizViewModel
+
+@{
+    ViewData["Title"] = "Quiz Results";
+    var percentage = (Model.Score.Value / (double)Model.Quiz.Questions.Count) * 100;
+    var resultClass = percentage >= 70 ? "success" : percentage >= 50 ? "warning" : "danger";
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Courses">Courses</a></li>
+        <li class="breadcrumb-item"><a href="/Modules/Details/@Model.Quiz.ModuleId">@Model.Quiz.Module?.Name</a></li>
+        <li class="breadcrumb-item active">Quiz Results</li>
+    </ol>
+</nav>
+
+<h1>Quiz Results</h1>
+<hr />
+
+<div class="alert alert-@resultClass" role="alert">
+    <h4 class="alert-heading">Your Score: @Model.Score / @Model.Quiz.Questions.Count</h4>
+    <p>You got <strong>@percentage.ToString("F0")%</strong> of the questions correct!</p>
+</div>
+
+<h3>Review Your Answers</h3>
+@foreach (var question in Model.Quiz.Questions)
+{
+    var userAnswer = Model.UserAnswers.ContainsKey(question.QuestionId) ? Model.UserAnswers[question.QuestionId] : "";
+    var isCorrect = userAnswer == question.CorrectAnswer;
+
+    <div class="card mb-3 @(isCorrect ? "border-success" : "border-danger")">
+        <div class="card-header @(isCorrect ? "bg-success" : "bg-danger") text-white">
+            Question @(Model.Quiz.Questions.IndexOf(question) + 1) - @(isCorrect ? "✓ Correct" : "✗ Incorrect")
+        </div>
+        <div class="card-body">
+            <p class="lead">@question.Text</p>
+            <p><strong>Your Answer:</strong> @userAnswer) @GetOptionText(question, userAnswer)</p>
+            @if (!isCorrect)
+            {
+                <p><strong>Correct Answer:</strong> @question.CorrectAnswer) @GetOptionText(question, question.CorrectAnswer)</p>
+            }
+        </div>
+    </div>
+}
+
+<div class="mt-4">
+    <a href="/Quiz/Take/@Model.Quiz.QuizId" class="btn btn-primary">Retake Quiz</a>
+    <a href="/Modules/Details/@Model.Quiz.ModuleId" class="btn btn-secondary">Back to Module</a>
+</div>
+
+@functions {
+    string GetOptionText(LearningPlatform.Models.Question question, string option)
+    {
+        return option switch
+        {
+            "A" => question.OptionA,
+            "B" => question.OptionB,
+            "C" => question.OptionC,
+            "D" => question.OptionD,
+            _ => ""
+        };
+    }
+}

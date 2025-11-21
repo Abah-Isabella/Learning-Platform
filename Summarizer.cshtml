@@ -1,0 +1,47 @@
+﻿@model LearningPlatform.Models.SummarizerViewModel
+
+@{
+    ViewData["Title"] = "Text Summarizer";
+}
+
+<h1>📝 AI Text Summarizer</h1>
+<p class="lead">Enter your text below and get an instant AI-powered summary</p>
+<hr />
+
+<div class="row">
+    <div class="col-md-12">
+        <form method="post">
+            <div class="mb-3">
+                <label for="InputText" class="form-label"><strong>Input Text</strong></label>
+                <textarea class="form-control" id="InputText" name="InputText" rows="10" placeholder="Paste your text here..." required>@Model.InputText</textarea>
+                <div class="form-text">Enter at least 50 words for best results</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">
+                <span>Summarize Text</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" onclick="document.getElementById('InputText').value=''; document.getElementById('Summary').value='';">
+                Clear
+            </button>
+        </form>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Summary))
+{
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Summary</h4>
+                </div>
+                <div class="card-body">
+                    <textarea class="form-control" id="Summary" rows="6" readonly>@Model.Summary</textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+

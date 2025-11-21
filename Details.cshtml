@@ -1,0 +1,47 @@
+﻿@model LearningPlatform.Models.Module
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Courses">Courses</a></li>
+        <li class="breadcrumb-item"><a href="/Courses/Details/@Model.CourseId">@Model.Course?.Name</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<h1>@Model.Name</h1>
+<hr />
+
+<div class="card mb-4">
+    <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Module Content</h4>
+    </div>
+    <div class="card-body">
+        <p class="lead">@Model.Content</p>
+    </div>
+</div>
+
+<h3>Available Quizzes</h3>
+<div class="row">
+    @foreach (var quiz in Model.Quizzes)
+    {
+        <div class="col-md-6 mb-3">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">@quiz.Title</h5>
+                    <p class="card-text">
+                        <small class="text-muted">Questions: @quiz.Questions.Count</small>
+                    </p>
+                    <a href="/Quiz/Take/@quiz.QuizId" class="btn btn-success">Take Quiz</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="mt-3">
+    <a href="/Courses/Details/@Model.CourseId" class="btn btn-secondary">Back to Course</a>
+</div>

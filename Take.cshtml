@@ -1,0 +1,61 @@
+﻿@model LearningPlatform.Models.QuizViewModel
+
+@{
+    ViewData["Title"] = Model.Quiz.Title;
+}
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/Courses">Courses</a></li>
+        <li class="breadcrumb-item"><a href="/Modules/Details/@Model.Quiz.ModuleId">@Model.Quiz.Module?.Name</a></li>
+        <li class="breadcrumb-item active">@Model.Quiz.Title</li>
+    </ol>
+</nav>
+
+<h1>@Model.Quiz.Title</h1>
+<hr />
+
+<form method="post" action="/Quiz/Take/@Model.Quiz.QuizId">
+    @foreach (var question in Model.Quiz.Questions)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Question @(Model.Quiz.Questions.IndexOf(question) + 1)</strong>
+            </div>
+            <div class="card-body">
+                <p class="lead">@question.Text</p>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answers[@question.QuestionId]" value="A" id="q@(question.QuestionId)a" required>
+                    <label class="form-check-label" for="q@(question.QuestionId)a">
+                        A) @question.OptionA
+                    </label>
+                </div>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answers[@question.QuestionId]" value="B" id="q@(question.QuestionId)b">
+                    <label class="form-check-label" for="q@(question.QuestionId)b">
+                        B) @question.OptionB
+                    </label>
+                </div>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answers[@question.QuestionId]" value="C" id="q@(question.QuestionId)c">
+                    <label class="form-check-label" for="q@(question.QuestionId)c">
+                        C) @question.OptionC
+                    </label>
+                </div>
+
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="answers[@question.QuestionId]" value="D" id="q@(question.QuestionId)d">
+                    <label class="form-check-label" for="q@(question.QuestionId)d">
+                        D) @question.OptionD
+                    </label>
+                </div>
+            </div>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary btn-lg">Submit Quiz</button>
+    <a href="/Modules/Details/@Model.Quiz.ModuleId" class="btn btn-secondary btn-lg">Cancel</a>
+</form>
